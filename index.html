@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StreamRelay Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <main class="app-shell">
+      <section class="hero-card">
+        <p class="eyebrow">HLS Relay Workspace</p>
+        <h1>StreamRelay Studio</h1>
+        <p class="subtitle">
+          Paste any authorized HLS playlist URL and play it instantly with
+          adaptive bitrate support.
+        </p>
+
+        <form id="player-form" class="player-form" autocomplete="off">
+          <label for="stream-url">HLS URL (.m3u8)</label>
+          <textarea
+            id="stream-url"
+            name="streamUrl"
+            rows="4"
+            placeholder="https://example.com/live/master.m3u8"
+            required
+          ></textarea>
+          <label class="check-row" for="use-proxy">
+            <input id="use-proxy" name="useProxy" type="checkbox" checked />
+            Route through local backend proxy (recommended for
+            signed/CORS-protected streams)
+          </label>
+
+          <div class="advanced-grid">
+            <div>
+              <label for="cookie-input">Cookie (optional)</label>
+              <input id="cookie-input" type="text" placeholder="hdntl=..." />
+            </div>
+            <div>
+              <label for="ua-input">User-Agent (optional)</label>
+              <input id="ua-input" type="text" placeholder="jass/5.0" />
+            </div>
+            <div>
+              <label for="referer-input">Referer (optional)</label>
+              <input
+                id="referer-input"
+                type="text"
+                placeholder="https://example.com/"
+              />
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <button type="submit" id="play-btn">Play Stream</button>
+            <button type="button" id="stop-btn" class="ghost">Stop</button>
+            <button type="button" id="sample-btn" class="ghost">
+              Load Sample
+            </button>
+          </div>
+        </form>
+
+        <p class="hint">
+          Some providers block playback by CORS, geo rules, or expiring signed
+          tokens. Use only streams you are authorized to access.
+        </p>
+      </section>
+
+      <section class="player-card">
+        <div class="video-wrap">
+          <video id="video" controls playsinline></video>
+          <div id="overlay" class="overlay">Ready to play</div>
+        </div>
+
+        <div class="status-grid">
+          <div>
+            <p class="status-label">Player status</p>
+            <p id="status" class="status-value">Idle</p>
+          </div>
+          <div>
+            <p class="status-label">Current level</p>
+            <p id="level" class="status-value">N/A</p>
+          </div>
+          <div>
+            <p class="status-label">Latency</p>
+            <p id="latency" class="status-value">N/A</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="log-head">
+            <p class="status-label">Event log</p>
+            <button type="button" id="clear-log-btn" class="ghost small-btn">
+              Clear Log
+            </button>
+          </div>
+          <pre id="log" class="log">No events yet.</pre>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
